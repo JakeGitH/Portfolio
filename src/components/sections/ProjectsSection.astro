@@ -1,0 +1,91 @@
+---
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { folderOf, statusColorVar, type Project } from '@/lib/projects';
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+  startLine: number;
+}
+const { lang, projects, startLine } = Astro.props;
+const t = useTranslations(lang);
+
+const filters = [
+  { id: 'all', color: 'var(--text)' },
+  { id: 'released', color: statusColorVar.released },
+  { id: 'in-progress', color: statusColorVar['in-progress'] },
+  { id: 'open-source', color: statusColorVar['open-source'] },
+] as const;
+const count = (id: string) =>
+  id === 'all' ? projects.length : projects.filter((p) => folderOf(p.data.status) === id).length;
+---
+
+<Section id="projects" startLine={startLine} labelledBy="projects-title">
+  <SectionHeading id="projects-title" text={t.projects.heading} file="projects/README.md">
+    <p class="mt-4 max-w-2xl text-lg text-text-dim">{t.projects.intro}</p>
+  </SectionHeading>
+
+  <div
+    class="filter-bar mb-8 hidden flex-wrap gap-2 font-mono text-sm"
+    role="group"
+    aria-label={t.projects.filterLabel}
+    data-filters
+  >
+    {
+      filters.map((f) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter={f.id}
+          aria-pressed={f.id === 'all' ? 'true' : 'false'}
+          style={`--c:${f.color}`}
+        >
+          {f.id === 'all' ? '*' : `${f.id}/`}
+          <span class="sr-only">({t.projects.filters[f.id]})</span>
+          <span class="text-text-muted" aria-hidden="true">
+            {count(f.id)}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="grid gap-6 md:grid-cols-2 2xl:grid-cols-3" role="list" data-project-grid>
+    {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+  </ul>
+  <p class="mt-6 hidden font-mono text-sm text-text-dim" data-filter-empty>
+    // {t.projects.empty}
+  </p>
+</Section>
+
+<style is:global>
+  html.js .filter-bar {
+    display: flex;
+  }
+  .filter-btn {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    background: var(--bg);
+    cursor: pointer;
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .filter-btn:hover {
+    color: var(--text);
+  }
+  .filter-btn[aria-pressed='true'] {
+    color: var(--c);
+    border-color: color-mix(in srgb, var(--c) 55%, transparent);
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+  }
+</style>

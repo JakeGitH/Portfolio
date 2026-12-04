@@ -1,0 +1,235 @@
+---
+import IdeLayout from '@/layouts/IdeLayout.astro';
+import Section from '@/components/Section.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import ProjectThumb from '@/components/ProjectThumb.astro';
+import LiteYouTube from '@/components/LiteYouTube.astro';
+import { languages, localePath, useTranslations, formatDate, type Lang } from '@/i18n/utils';
+import { getProjects, isTodo, statusColorVar, type Project } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return languages.flatMap((lang) =>
+    projects.map((project, i) => ({
+      params: { lang, slug: project.data.slug },
+      props: {
+        project,
+        prev: projects[(i - 1 + projects.length) % projects.length],
+        next: projects[(i + 1) % projects.length],
+      },
+    })),
+  );
+}
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+
+const lang = Astro.params.lang as Lang;
+const { project, prev, next } = Astro.props;
+const t = useTranslations(lang);
+const d = project.data;
+const home = localePath(lang);
+
+const tabs = [
+  { id: 'home', label: t.sections.home, href: `${home}#home` },
+  { id: 'projects', label: t.sections.projects, href: `${home}#projects` },
+  { id: `project-${d.slug}`, label: d.file, href: localePath(lang, `projects/${d.slug}`), active: true },
+];
+
+const links = [
+  { label: 'GitHub', href: d.links.github },
+  { label: 'APK', href: d.links.apk },
+  { label: 'YouTube', href: d.links.youtube || (d.video ? `https://www.youtube.com/watch?v=${d.video}` : '') },
+].filter((l) => !isTodo(l.href));
+
+const color = statusColorVar[d.status];
+const ogImage = d.video ? `https://i.ytimg.com/vi/${d.video}/maxresdefault.jpg` : (d.poster ?? undefined);
+---
+
+<IdeLayout
+  lang={lang}
+  title={d.title[lang]}
+  description={d.summary[lang]}
+  activeId={`project-${d.slug}`}
+  tabs={tabs}
+  ogType="article"
+  ogImage={ogImage}
+>
+  <Section id={`project-${d.slug}`} startLine={1}>
+    <article style={`--status:${color}`} aria-labelledby="project-title">
+      <a href={`${home}#projects`} class="font-mono text-sm text-accent-text hover:underline" data-reveal>
+        ← {t.project.back}
+      </a>
+
+      <!-- 1. Video first -->
+      <div class="glow-accent mt-6" data-reveal>
+        {
+          d.video ? (
+            <LiteYouTube id={d.video} title={d.title[lang]} playLabel={t.project.playVideo} />
+          ) : (
+            <div class="relative overflow-hidden rounded-xl border border-border">
+              <ProjectThumb project={project} lang={lang} />
+              <span class="absolute top-3 right-3 rounded bg-bg/80 px-2 py-1 font-mono text-xs text-text-dim">
+                {t.project.noVideo}
+              </span>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- 2. Title + one sentence -->
+      <header class="mt-10" data-reveal>
+        <div class="flex flex-wrap items-center gap-3">
+          <StatusBadge status={d.status} lang={lang} note={d.statusNote?.[lang]} />
+          <span class="font-mono text-xs text-text-dim">
+            <time datetime={d.updated.toISOString().slice(0, 10)}>{formatDate(d.updated, lang)}</time>
+          </span>
+        </div>
+        <h1 id="project-title" class="mt-4 font-mono text-[clamp(2.25rem,5vw,4rem)] leading-none font-extrabold tracking-tighter text-white">
+          {d.title[lang]}
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-text md:text-xl">{d.summary[lang]}</p>
+      </header>
+
+      <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div class="space-y-14">
+          <!-- 4. My role -->
+          <section aria-labelledby="role-h" data-reveal>
+            <h2 id="role-h" class="project-h2"><span class="tok-comment-deco" aria-hidden="true">// </span>{t.project.role}</h2>
+            <p class="prose-ide mt-4 text-lg">{d.role[lang]}</p>
+          </section>
+
+          <!-- 5. Challenge → solution -->
+          {
+            d.challenges.length > 0 && (
+              <section aria-labelledby="ch-h" data-reveal>
+                <h2 id="ch-h" class="project-h2"><span class="tok-comment-deco" aria-hidden="true">// </span>{t.project.challenges}</h2>
+                <ol class="mt-5 space-y-5" role="list">
+                  {d.challenges.map((c, i) => (
+                    <li class="overflow-hidden rounded-xl border border-border bg-bg-panel">
+                      <div class="border-b border-border p-5">
+                        <p class="font-mono text-xs text-syn-keyword">
+                          <span aria-hidden="true">#{i + 1} </span>{t.project.challenge}
+                        </p>
+                        <p class="mt-2 text-text">{c.challenge[lang]}</p>
+                      </div>
+                      <div class="p-5">
+                        <p class="font-mono text-xs text-syn-string">→ {t.project.solution}</p>
+                        <p class="mt-2 text-text">{c.solution[lang]}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          }
+
+          <!-- 6. Gallery -->
+          <section aria-labelledby="gal-h" data-reveal>
+            <h2 id="gal-h" class="project-h2"><span class="tok-comment-deco" aria-hidden="true">// </span>{t.project.gallery}</h2>
+            {
+              d.gallery.length ? (
+                <ul class="mt-5 grid gap-4 sm:grid-cols-2" role="list">
+                  {d.gallery.map((img) => (
+                    <li>
+                      <a href={img.src} class="block overflow-hidden rounded-lg border border-border">
+                        <img src={img.src} alt={img.alt[lang]} loading="lazy" decoding="async" class="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mt-4 font-mono text-sm text-text-dim">// {t.project.noGallery}</p>
+              )
+            }
+          </section>
+
+          {
+            d.credits && (
+              <section aria-labelledby="cr-h" data-reveal>
+                <h2 id="cr-h" class="project-h2"><span class="tok-comment-deco" aria-hidden="true">// </span>{t.project.credits}</h2>
+                <p class="prose-ide mt-4">{d.credits[lang]}</p>
+              </section>
+            )
+          }
+        </div>
+
+        <!-- 3. Stack + 7. Links (sidebar) -->
+        <aside class="space-y-8 lg:sticky lg:top-[calc(var(--titlebar-h)+var(--tabs-h)+2rem)] lg:self-start" data-reveal>
+          <div>
+            <h2 class="font-mono text-xs tracking-wider text-text-dim uppercase">{t.project.stack}</h2>
+            {
+              d.stack.length ? (
+                <ul class="mt-3 flex flex-wrap gap-2" role="list">
+                  {d.stack.map((s) => (
+                    <li class="rounded-md border border-border bg-bg-panel px-2.5 py-1 font-mono text-xs text-text">{s}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mt-3 font-mono text-xs text-text-dim">TODO</p>
+              )
+            }
+          </div>
+          <div>
+            <h2 class="font-mono text-xs tracking-wider text-text-dim uppercase">{t.project.platform}</h2>
+            <p class="mt-3 font-mono text-sm text-text">{d.platform.join(' · ')}</p>
+          </div>
+          <div>
+            <h2 class="font-mono text-xs tracking-wider text-text-dim uppercase">{t.project.links}</h2>
+            {
+              links.length ? (
+                <ul class="mt-3 space-y-2" role="list">
+                  {links.map((l) => (
+                    <li>
+                      <a href={l.href} target="_blank" rel="noopener" class="flex items-center justify-between rounded-lg border border-border bg-bg-panel px-3 py-2 font-mono text-sm text-text transition-colors hover:border-accent">
+                        {l.label}<span class="text-accent-text" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mt-3 font-mono text-xs text-text-dim">{t.project.noLinks}</p>
+              )
+            }
+          </div>
+        </aside>
+      </div>
+
+      <!-- 8. Prev / next -->
+      <nav class="mt-20 grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label={`${t.project.prev} / ${t.project.next}`}>
+        <a href={localePath(lang, `projects/${prev.data.slug}`)} rel="prev" class="pn-link">
+          <span class="font-mono text-xs text-text-dim">← {t.project.prev}</span>
+          <span class="mt-1 block font-mono text-lg font-bold text-white">{prev.data.title[lang]}</span>
+        </a>
+        <a href={localePath(lang, `projects/${next.data.slug}`)} rel="next" class="pn-link sm:text-right">
+          <span class="font-mono text-xs text-text-dim">{t.project.next} →</span>
+          <span class="mt-1 block font-mono text-lg font-bold text-white">{next.data.title[lang]}</span>
+        </a>
+      </nav>
+    </article>
+  </Section>
+</IdeLayout>
+
+<style is:global>
+  .project-h2 {
+    font-family: var(--ff-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .pn-link {
+    display: block;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--bg-panel);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+  .pn-link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+</style>

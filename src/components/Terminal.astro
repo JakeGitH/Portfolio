@@ -1,0 +1,111 @@
+---
+import { site } from '@/config/site';
+import { localePath, useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projectsHref = `${localePath(lang)}#projects`;
+---
+
+<!--
+  Hero "terminal". Full content is in the HTML (readable without JS);
+  scripts/terminal.ts types out [data-type] lines and fades in [data-appear].
+-->
+<div class="hero-terminal relative" data-terminal>
+  <p class="term-line font-mono text-sm text-text-dim md:text-base">
+    <span class="text-accent-text" aria-hidden="true">&gt; </span><span data-type>whoami</span>
+  </p>
+
+  <h1
+    class="glow-accent mt-3 font-mono text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-extrabold tracking-tighter text-white"
+  >
+    <span data-type data-speed="45">{site.name}</span>
+  </h1>
+  <p
+    class="mt-4 font-mono text-[clamp(1.05rem,2.2vw,1.6rem)] font-medium text-syn-function"
+    data-appear
+  >
+    <span class="text-text-muted" aria-hidden="true">— </span>{t.hero.role}
+  </p>
+
+  <p class="term-line font-mono mt-10 text-sm text-text-dim md:text-base">
+    <span class="text-accent-text" aria-hidden="true">&gt; </span><span data-type>ls projects/</span>
+  </p>
+  <p class="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-sm md:text-base" data-appear>
+    <a href={projectsHref} data-filter-link="released" class="ls-link text-status-released"
+      >released/</a
+    >
+    <a href={projectsHref} data-filter-link="in-progress" class="ls-link text-status-in-progress"
+      >in-progress/</a
+    >
+    <a href={projectsHref} data-filter-link="open-source" class="ls-link text-status-open-source"
+      >open-source/</a
+    >
+  </p>
+
+  <p class="term-line font-mono mt-10 text-sm text-text-dim md:text-base">
+    <span class="text-accent-text" aria-hidden="true">&gt; </span><span data-type
+      >cat about.txt</span
+    >
+  </p>
+  <p class="mt-2 max-w-2xl text-base leading-relaxed text-text md:text-lg" data-appear>
+    {t.hero.tagline}
+  </p>
+
+  <div class="mt-10 flex flex-wrap items-center gap-3 font-mono text-sm" data-appear>
+    <a href={projectsHref} class="btn btn-primary">
+      <span aria-hidden="true">[</span>{t.hero.ctaProjects}<span aria-hidden="true">]</span>
+    </a>
+    <a href={site.cv[lang]} class="btn btn-ghost" download>
+      <span aria-hidden="true">[</span>{t.hero.ctaCv}<span aria-hidden="true">]</span>
+    </a>
+    <span class="caret text-xl" aria-hidden="true" data-caret>▍</span>
+  </div>
+</div>
+
+<style is:global>
+  .ls-link {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease;
+  }
+  .ls-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    background: var(--accent-btn);
+    color: #fff;
+    box-shadow: 0 8px 30px -10px rgb(53 116 240 / 0.8);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 12px 36px -8px rgb(53 116 240 / 0.9);
+  }
+  .btn-ghost {
+    border-color: var(--bg-elevated);
+    color: var(--text);
+    background: rgb(43 45 48 / 0.6);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+</style>

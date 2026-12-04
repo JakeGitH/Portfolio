@@ -1,0 +1,265 @@
+---
+import FileIcon from './FileIcon.astro';
+import { localePath, useTranslations, type Lang } from '@/i18n/utils';
+import { folderOf, getProjects, statusColorVar, statusFolders } from '@/lib/projects';
+
+interface Props {
+  lang: Lang;
+  activeId: string;
+}
+const { lang, activeId } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects();
+const home = localePath(lang);
+
+const sectionLink = (id: string) => `${home}#${id}`;
+const topFiles = [
+  { id: 'now', label: t.sections.now },
+  { id: 'about', label: t.sections.about },
+  { id: 'cv', label: t.sections.cv },
+  { id: 'contact', label: t.sections.contact },
+];
+---
+
+<aside
+  id="explorer"
+  class="explorer border-r border-border bg-bg-panel font-mono text-[13px]"
+  aria-label={t.a11y.explorer}
+  data-explorer
+>
+  <div
+    class="flex h-(--tabs-h) items-center justify-between border-b border-border px-4 text-xs tracking-wider text-text-dim uppercase"
+  >
+    <span>{t.explorer.title}</span>
+    <button
+      type="button"
+      class="explorer-close hidden size-7 items-center justify-center rounded text-text-dim hover:bg-bg-elevated hover:text-text"
+      aria-label={t.a11y.closeExplorer}
+      data-explorer-close
+    >
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"
+        ><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"></path></svg
+      >
+    </button>
+  </div>
+
+  <nav class="relative py-2" data-tree>
+    <span class="tree-indicator" aria-hidden="true" data-tree-indicator></span>
+
+    <details open class="tree-folder">
+      <summary class="tree-row" style="--depth:0">
+        <span class="chevron" aria-hidden="true">›</span>
+        <FileIcon name="src" folder open />
+        <span class="font-semibold">{t.explorer.projectRoot}</span>
+      </summary>
+
+      <ul role="list">
+        <li>
+          <a
+            href={sectionLink('home')}
+            class="tree-row"
+            style="--depth:1"
+            data-nav-target="home"
+            aria-current={activeId === 'home' ? 'location' : undefined}
+          >
+            <FileIcon name={t.sections.home} />
+            {t.sections.home}
+          </a>
+        </li>
+
+        <li>
+          <details open class="tree-folder">
+            <summary class="tree-row" style="--depth:1">
+              <span class="chevron" aria-hidden="true">›</span>
+              <FileIcon name="projects" folder open />
+              <span>projects</span>
+            </summary>
+            <ul role="list">
+              <li>
+                <a
+                  href={sectionLink('projects')}
+                  class="tree-row"
+                  style="--depth:2"
+                  data-nav-target="projects"
+                  aria-current={activeId === 'projects' ? 'location' : undefined}
+                >
+                  <FileIcon name="README.md" />
+                  README.md
+                </a>
+              </li>
+              {
+                statusFolders.map((folder) => {
+                  const items = projects.filter((p) => folderOf(p.data.status) === folder);
+                  return (
+                    <li>
+                      <details open class="tree-folder">
+                        <summary class="tree-row" style="--depth:2">
+                          <span class="chevron" aria-hidden="true">
+                            ›
+                          </span>
+                          <FileIcon name={folder} folder open />
+                          <span>{folder}/</span>
+                          <span class="ml-auto pr-1 text-[11px] text-text-muted">
+                            {items.length}
+                          </span>
+                        </summary>
+                        <ul role="list">
+                          {items.map((p) => (
+                            <li>
+                              <a
+                                href={localePath(lang, `projects/${p.data.slug}`)}
+                                class="tree-row"
+                                style="--depth:3"
+                                data-nav-target={`project-${p.data.slug}`}
+                                aria-current={
+                                  activeId === `project-${p.data.slug}` ? 'page' : undefined
+                                }
+                              >
+                                <FileIcon name={p.data.file} />
+                                <span class="truncate">{p.data.file}</span>
+                                <span
+                                  class="ml-auto size-1.5 shrink-0 rounded-full"
+                                  style={`background:${statusColorVar[p.data.status]}`}
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </details>
+        </li>
+
+        {
+          topFiles.map((f) => (
+            <li>
+              <a
+                href={sectionLink(f.id)}
+                class="tree-row"
+                style="--depth:1"
+                data-nav-target={f.id}
+                aria-current={activeId === f.id ? 'location' : undefined}
+              >
+                <FileIcon name={f.label} />
+                {f.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </nav>
+</aside>
+<div class="explorer-backdrop" data-explorer-backdrop hidden></div>
+
+<style is:global>
+  .explorer {
+    position: sticky;
+    top: var(--titlebar-h);
+    height: calc(100dvh - var(--titlebar-h) - var(--statusbar-h));
+    overflow-y: auto;
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .explorer {
+      display: block;
+    }
+  }
+  /* Mobile drawer (JS only) */
+  @media (max-width: 1023.98px) {
+    html.js .explorer {
+      display: block;
+      position: fixed;
+      left: 0;
+      top: var(--titlebar-h);
+      z-index: 70;
+      width: min(85vw, 20rem);
+      transform: translateX(-105%);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 8px 0 40px rgb(0 0 0 / 0.45);
+      visibility: hidden;
+    }
+    html.js .explorer[data-open] {
+      transform: none;
+      visibility: visible;
+    }
+    html.js .explorer .explorer-close {
+      display: inline-flex;
+    }
+    .explorer-backdrop {
+      position: fixed;
+      inset: var(--titlebar-h) 0 0 0;
+      z-index: 65;
+      background: rgb(0 0 0 / 0.5);
+    }
+  }
+
+  .tree-row {
+    --indent: calc(0.75rem + var(--depth, 0) * 0.875rem);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 1.75rem;
+    padding-left: var(--indent);
+    padding-right: 0.75rem;
+    color: var(--text-dim);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    list-style: none;
+    transition: color 150ms ease;
+  }
+  .tree-row::-webkit-details-marker {
+    display: none;
+  }
+  .tree-row:hover {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .tree-row:focus-visible {
+    outline-offset: -2px;
+  }
+  .tree-row[aria-current],
+  .tree-row[data-active] {
+    color: var(--text);
+  }
+  summary.tree-row {
+    padding-left: calc(var(--indent) - 0.9rem);
+  }
+  .chevron {
+    display: inline-block;
+    width: 0.5rem;
+    color: var(--text-muted);
+    transition: transform 150ms ease;
+  }
+  details[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  /* Active-file highlight that glides between rows */
+  .tree-indicator {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1.75rem;
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+    border-left: 2px solid var(--accent);
+    opacity: 0;
+    transform: translateY(var(--y, 0));
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+    pointer-events: none;
+  }
+  html:not(.js) .tree-row[aria-current] {
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+</style>

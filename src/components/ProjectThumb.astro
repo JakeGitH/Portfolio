@@ -1,0 +1,99 @@
+---
+import { statusColorVar, type Project } from '@/lib/projects';
+import type { Lang } from '@/i18n/utils';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  class?: string;
+}
+const { project, lang, class: className } = Astro.props;
+const { poster, preview, status, title, file } = project.data;
+const color = statusColorVar[status];
+const hasPreview = !!preview && preview.trim() !== '';
+const videoType = preview?.endsWith('.mp4') ? 'video/mp4' : 'video/webm';
+---
+
+<div
+  class:list={['thumb relative aspect-video overflow-hidden bg-bg', className]}
+  style={`--status:${color}`}
+>
+  {
+    poster ? (
+      <img
+        src={poster}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="1280"
+        height="720"
+        class="absolute inset-0 size-full object-cover"
+      />
+    ) : (
+      <div class="thumb-placeholder absolute inset-0" aria-hidden="true">
+        <span class="thumb-title">{title[lang]}</span>
+        <span class="thumb-file">{file}</span>
+      </div>
+    )
+  }
+  {
+    hasPreview && (
+      <video
+        class="thumb-video absolute inset-0 size-full object-cover opacity-0"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        data-preview
+      >
+        <source data-src={preview} type={videoType} />
+      </video>
+    )
+  }
+</div>
+
+<style is:global>
+  .thumb-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    background:
+      radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--status) 28%, transparent), transparent 60%),
+      radial-gradient(80% 70% at 0% 100%, rgb(53 116 240 / 0.18), transparent 60%),
+      linear-gradient(135deg, #24262a, #1b1c1f);
+  }
+  .thumb-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(circle at 70% 30%, black, transparent 75%);
+  }
+  .thumb-title {
+    position: relative;
+    font-family: var(--ff-mono);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .thumb-file {
+    position: relative;
+    margin-top: 0.4rem;
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--status);
+  }
+  .thumb-video {
+    transition: opacity 300ms ease;
+  }
+  .thumb-video[data-playing] {
+    opacity: 1;
+  }
+</style>

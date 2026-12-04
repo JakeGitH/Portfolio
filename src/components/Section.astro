@@ -1,0 +1,73 @@
+---
+/**
+ * Editor "file" section: decorative line-number gutter + code-style heading.
+ * `data-section` is picked up by the scroll-spy.
+ */
+interface Props {
+  id: string;
+  /** First line number shown in the gutter (continues across sections). */
+  startLine?: number;
+  class?: string;
+  labelledBy?: string;
+}
+const { id, startLine = 1, class: className, labelledBy } = Astro.props;
+const lines = Array.from({ length: 140 }, (_, i) => startLine + i);
+---
+
+<section
+  id={id}
+  data-section={id}
+  aria-labelledby={labelledBy}
+  class:list={['editor-section relative', className]}
+>
+  <div class="gutter" aria-hidden="true">
+    {lines.map((n) => <span>{n}</span>)}
+  </div>
+  <div class="editor-body">
+    <slot />
+  </div>
+</section>
+
+<style is:global>
+  .editor-section {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    border-bottom: 1px solid rgb(57 59 64 / 0.6);
+  }
+  @media (min-width: 768px) {
+    .editor-section {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+  }
+  .gutter {
+    position: relative;
+    overflow: hidden;
+    /* The gutter must never set the section height – it just fills it. */
+    contain: size layout paint;
+    padding-top: 4rem;
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    line-height: 1.75rem;
+    text-align: right;
+    padding-right: 0.9rem;
+    color: rgb(134 138 145 / 0.45);
+    user-select: none;
+    border-right: 1px solid rgb(57 59 64 / 0.5);
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+  .gutter span {
+    display: block;
+  }
+  .gutter + .editor-body {
+    padding: 4rem 1.25rem 5rem;
+  }
+  @media (min-width: 768px) {
+    .gutter + .editor-body {
+      padding: 5rem 3rem 6rem;
+    }
+  }
+  .editor-body {
+    max-width: 72rem;
+    min-width: 0;
+  }
+</style>

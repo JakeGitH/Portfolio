@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "Jakub Parczyński — Unreal Engine 5 & XR Developer",
+    "description": "Portfolio Jakuba Parczyńskiego: projekty w Unreal Engine 5 i mixed reality (Meta Quest 3), programowanie rozgrywki w C++ i grafika komputerowa."
+  },
+  "a11y": {
+    "skip": "Przejdź do treści",
+    "openExplorer": "Otwórz eksplorator plików",
+    "closeExplorer": "Zamknij eksplorator plików",
+    "explorer": "Eksplorator plików",
+    "tabs": "Sekcje",
+    "langSwitch": "Zmień język",
+    "lineNumbers": "Numery linii"
+  },
+  "explorer": {
+    "title": "Eksplorator",
+    "projectRoot": "portfolio"
+  },
+  "sections": {
+    "home": "home.tsx",
+    "projects": "projects/",
+    "now": "now.log",
+    "about": "about.md",
+    "cv": "cv.pdf",
+    "contact": "contact.sh"
+  },
+  "hero": {
+    "role": "Unreal Engine 5 & XR Developer",
+    "tagline": "Student informatyki (grafika komputerowa) na Akademii Bialskiej. Tworzę aplikacje mixed reality na Meta Quest 3 i gry w Unreal Engine 5 w C++.",
+    "ctaProjects": "zobacz projekty",
+    "ctaCv": "pobierz CV"
+  },
+  "projects": {
+    "heading": "projekty",
+    "intro": "Rzeczy, które zbudowałem — aplikacje XR, gry i narzędzia. Najpierw wideo.",
+    "filterLabel": "Filtruj projekty według statusu",
+    "filters": {
+      "all": "Wszystkie",
+      "released": "Wydane",
+      "in-progress": "W trakcie",
+      "open-source": "Open source"
+    },
+    "open": "otwórz projekt",
+    "empty": "W tym folderze nie ma jeszcze projektów."
+  },
+  "status": {
+    "released": "wydany",
+    "in-progress": "w trakcie",
+    "planned": "planowany",
+    "open-source": "open source"
+  },
+  "now": {
+    "heading": "teraz pracuję nad",
+    "updated": "ostatnia aktualizacja"
+  },
+  "about": {
+    "heading": "o mnie"
+  },
+  "cv": {
+    "heading": "cv",
+    "download": "pobierz CV (PDF)",
+    "highlights": "najważniejsze"
+  },
+  "contact": {
+    "heading": "kontakt",
+    "intro": "Jestem otwarty na staże, stanowiska juniorskie i współpracę przy projektach XR. Najszybciej złapiesz mnie mailowo.",
+    "copy": "kopiuj",
+    "copied": "skopiowano!"
+  },
+  "project": {
+    "back": "wróć do projektów",
+    "video": "Wideo projektu",
+    "playVideo": "Odtwórz wideo",
+    "noVideo": "Wideo wkrótce",
+    "summary": "czym jest",
+    "stack": "stack",
+    "platform": "platforma",
+    "role": "moja rola",
+    "challenges": "wyzwanie → rozwiązanie",
+    "challenge": "wyzwanie",
+    "solution": "rozwiązanie",
+    "gallery": "galeria",
+    "noGallery": "Zrzuty ekranu wkrótce.",
+    "links": "linki",
+    "noLinks": "Linki wkrótce.",
+    "credits": "podziękowania",
+    "prev": "poprzedni projekt",
+    "next": "następny projekt"
+  },
+  "status_bar": {
+    "branch": "main",
+    "encoding": "UTF-8"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "error": "error CS0246: The type or namespace name 'page' could not be found",
+    "hint": "Może brakuje linku albo w adresie jest literówka?",
+    "back": "wróć na stronę główną"
+  }
+}

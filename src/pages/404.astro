@@ -1,0 +1,63 @@
+---
+import '@/styles/global.css';
+import pl from '@/i18n/pl.json';
+import en from '@/i18n/en.json';
+
+// One 404.html for the whole static site; language is picked client-side from the URL.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 · Jakub Parczyński</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      if (location.pathname.indexOf('/pl/') === 0) document.documentElement.lang = 'pl';
+    </script>
+  </head>
+  <body class="bg-noise bg-grid grid min-h-dvh place-items-center bg-bg p-6 text-text">
+    <main class="w-full max-w-3xl font-mono">
+      <div class="overflow-hidden rounded-xl border border-border bg-bg-panel shadow-2xl">
+        <div class="flex items-center gap-2 border-b border-border bg-bg px-4 py-2 text-xs text-text-dim">
+          <span class="size-2.5 rounded-full bg-[#FF5F57]" aria-hidden="true"></span>
+          <span class="size-2.5 rounded-full bg-[#FEBC2E]" aria-hidden="true"></span>
+          <span class="size-2.5 rounded-full bg-[#28C840]" aria-hidden="true"></span>
+          <span class="ml-3">Build output</span>
+        </div>
+        <div class="space-y-4 p-6 text-sm leading-relaxed md:p-8 md:text-base">
+          <p class="text-text-dim">&gt; dotnet build portfolio.csproj</p>
+          <h1 class="text-[#F75464]">
+            <span class="font-bold">404</span> · {en.notFound.error}
+          </h1>
+          <p class="text-text-dim">
+            <span class="lang-en">{en.notFound.hint}</span>
+            <span class="lang-pl">{pl.notFound.hint}</span>
+          </p>
+          <p class="text-text-dim">Build FAILED. <span class="text-[#F75464]">1 Error(s)</span></p>
+          <div class="flex flex-wrap gap-3 pt-4">
+            <a href="/en/" class="btn btn-primary lang-en">[ {en.notFound.back} ]</a>
+            <a href="/pl/" class="btn btn-primary lang-pl">[ {pl.notFound.back} ]</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <style is:global>
+      html[lang='pl'] .lang-en,
+      html[lang='en'] .lang-pl {
+        display: none;
+      }
+      .btn {
+        display: inline-flex;
+        padding: 0.7rem 1.1rem;
+        border-radius: 0.5rem;
+      }
+      .btn-primary {
+        background: var(--accent-btn);
+        color: #fff;
+      }
+    </style>
+  </body>
+</html>

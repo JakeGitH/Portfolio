@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M7 2h13l7 7v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2B2D30" stroke="#3574F0" stroke-width="1.5"/>
+  <path d="M20 2v7h7" fill="#393B40" stroke="#3574F0" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="15.5" y="23" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="10" fill="#DFE1E5">JP</text>
+  <rect x="8" y="25" width="6" height="1.6" rx=".8" fill="#56A8F5"/>
+</svg>

@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "Jakub Parczyński — Unreal Engine 5 & XR Developer",
+    "description": "Portfolio of Jakub Parczyński: Unreal Engine 5 and mixed reality (Meta Quest 3) projects, C++ gameplay programming and computer graphics."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "openExplorer": "Open file explorer",
+    "closeExplorer": "Close file explorer",
+    "explorer": "File explorer",
+    "tabs": "Sections",
+    "langSwitch": "Change language",
+    "lineNumbers": "Line numbers"
+  },
+  "explorer": {
+    "title": "Explorer",
+    "projectRoot": "portfolio"
+  },
+  "sections": {
+    "home": "home.tsx",
+    "projects": "projects/",
+    "now": "now.log",
+    "about": "about.md",
+    "cv": "cv.pdf",
+    "contact": "contact.sh"
+  },
+  "hero": {
+    "role": "Unreal Engine 5 & XR Developer",
+    "tagline": "Computer science student (computer graphics) at Akademia Bialska. I build mixed reality apps for Meta Quest 3 and games in Unreal Engine 5 with C++.",
+    "ctaProjects": "see projects",
+    "ctaCv": "download CV"
+  },
+  "projects": {
+    "heading": "projects",
+    "intro": "Things I have built — XR apps, games and tools. Video first.",
+    "filterLabel": "Filter projects by status",
+    "filters": {
+      "all": "All",
+      "released": "Released",
+      "in-progress": "In progress",
+      "open-source": "Open source"
+    },
+    "open": "open project",
+    "empty": "No projects in this folder yet."
+  },
+  "status": {
+    "released": "released",
+    "in-progress": "in progress",
+    "planned": "planned",
+    "open-source": "open source"
+  },
+  "now": {
+    "heading": "currently working on",
+    "updated": "last update"
+  },
+  "about": {
+    "heading": "about me"
+  },
+  "cv": {
+    "heading": "cv",
+    "download": "download CV (PDF)",
+    "highlights": "highlights"
+  },
+  "contact": {
+    "heading": "contact",
+    "intro": "Open to internships, junior roles and XR collaborations. The fastest way to reach me is e-mail.",
+    "copy": "copy",
+    "copied": "copied!"
+  },
+  "project": {
+    "back": "back to projects",
+    "video": "Project video",
+    "playVideo": "Play video",
+    "noVideo": "Video coming soon",
+    "summary": "what it is",
+    "stack": "stack",
+    "platform": "platform",
+    "role": "my role",
+    "challenges": "challenge → solution",
+    "challenge": "challenge",
+    "solution": "solution",
+    "gallery": "gallery",
+    "noGallery": "Screenshots coming soon.",
+    "links": "links",
+    "noLinks": "Links coming soon.",
+    "credits": "credits",
+    "prev": "previous project",
+    "next": "next project"
+  },
+  "status_bar": {
+    "branch": "main",
+    "encoding": "UTF-8"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "error": "error CS0246: The type or namespace name 'page' could not be found",
+    "hint": "Are you missing a link or a typo in the URL?",
+    "back": "go back home"
+  }
+}

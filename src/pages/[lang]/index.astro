@@ -1,0 +1,33 @@
+---
+import IdeLayout from '@/layouts/IdeLayout.astro';
+import Section from '@/components/Section.astro';
+import Terminal from '@/components/Terminal.astro';
+import ProjectsSection from '@/components/sections/ProjectsSection.astro';
+import NowSection from '@/components/sections/NowSection.astro';
+import AboutSection from '@/components/sections/AboutSection.astro';
+import CvSection from '@/components/sections/CvSection.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import { getStaticLangPaths, type Lang } from '@/i18n/utils';
+import { getProjects } from '@/lib/projects';
+import { homeTabs } from '@/lib/tabs';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const projects = await getProjects();
+---
+
+<IdeLayout lang={lang} activeId="home" tabs={homeTabs(lang)}>
+  <Section id="home" startLine={1} class="hero-section">
+    <div class="flex min-h-[calc(100dvh-var(--titlebar-h)-var(--tabs-h)-var(--statusbar-h)-9rem)] flex-col justify-center">
+      <Terminal lang={lang} />
+    </div>
+  </Section>
+  <ProjectsSection lang={lang} projects={projects} startLine={42} />
+  <NowSection lang={lang} projects={projects} startLine={128} />
+  <AboutSection lang={lang} startLine={173} />
+  <CvSection lang={lang} startLine={211} />
+  <ContactSection lang={lang} startLine={246} />
+</IdeLayout>

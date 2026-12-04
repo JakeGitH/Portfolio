@@ -1,0 +1,71 @@
+/*
+ * Design tokens – Rider New UI / Darcula inspired.
+ * Exposed both as plain CSS variables and as Tailwind theme tokens
+ * (e.g. `bg-bg-panel`, `text-text-muted`, `text-status-released`).
+ *
+ * Contrast notes (WCAG AA, 4.5:1 for body text):
+ *  - --text-muted (#868A91) passes only on --bg; use it for decorative bits
+ *    (line numbers, hints). Use --text-dim for secondary text on panels/cards.
+ *  - --accent (#3574F0) is for indicators/borders. Use --accent-text for
+ *    accent-coloured text and --accent-btn for filled buttons with white text.
+ */
+:root {
+  --bg: #1e1f22;
+  --bg-panel: #2b2d30;
+  --bg-elevated: #393b40;
+  --border: #393b40;
+  --text: #dfe1e5;
+  --text-muted: #868a91;
+  --text-dim: #a4a8b0;
+  --accent: #3574f0;
+  --accent-text: #6e9ef7;
+  --accent-btn: #2a62d6;
+
+  --syn-keyword: #cf8e6d;
+  --syn-string: #6aab73;
+  --syn-function: #56a8f5;
+  --syn-type: #2fbaa3;
+  --syn-number: #2aacb8;
+  --syn-comment: #7a7e85;
+
+  --status-released: #5fb865;
+  --status-in-progress: #e5c07b;
+  --status-planned: #a4a8b0; /* lighter than spec #868A91 for AA on panels */
+  --status-open-source: #b189f5;
+
+  --titlebar-h: 2.75rem;
+  --tabs-h: 2.5rem;
+  --statusbar-h: 1.625rem;
+  --explorer-w: 16rem;
+
+  --ff-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ff-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-btn: var(--accent-btn);
+
+  --color-syn-keyword: var(--syn-keyword);
+  --color-syn-string: var(--syn-string);
+  --color-syn-function: var(--syn-function);
+  --color-syn-type: var(--syn-type);
+  --color-syn-number: var(--syn-number);
+  --color-syn-comment: var(--syn-comment);
+
+  --color-status-released: var(--status-released);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-planned: var(--status-planned);
+  --color-status-open-source: var(--status-open-source);
+
+  --font-mono: var(--ff-mono);
+  --font-sans: var(--ff-sans);
+}

@@ -1,0 +1,60 @@
+---
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/config/site';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  startLine: number;
+}
+const { lang, startLine } = Astro.props;
+const t = useTranslations(lang);
+
+// Short on-page preview of the CV. Phone number and address are never published.
+const highlights = {
+  pl: [
+    { k: 'edukacja', v: 'Akademia Bialska — informatyka, specjalizacja grafika komputerowa' },
+    { k: 'praca inżynierska', v: '„Tworzenie gry na Unreal Engine 5” (gra souls-like)' },
+    { k: 'xr', v: 'Aplikacje mixed reality na Meta Quest 3 w UE 5.6 (passthrough, hand tracking)' },
+    { k: 'języki', v: 'TODO: języki obce i poziom' },
+    { k: 'doświadczenie', v: 'TODO: staże / praca / freelance' },
+  ],
+  en: [
+    { k: 'education', v: 'Akademia Bialska — Computer Science, Computer Graphics specialization' },
+    { k: 'thesis', v: '“Creating a game in Unreal Engine 5” (souls-like game)' },
+    { k: 'xr', v: 'Mixed reality apps for Meta Quest 3 in UE 5.6 (passthrough, hand tracking)' },
+    { k: 'languages', v: 'TODO: spoken languages and level' },
+    { k: 'experience', v: 'TODO: internships / jobs / freelance' },
+  ],
+}[lang];
+---
+
+<Section id="cv" startLine={startLine} labelledBy="cv-title">
+  <SectionHeading id="cv-title" text={t.cv.heading} variant="fn" file={t.sections.cv} />
+
+  <div class="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
+    <dl class="divide-y divide-border rounded-xl border border-border bg-bg-panel" data-reveal>
+      {
+        highlights.map((h) => (
+          <div class="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+            <dt class="font-mono text-sm text-syn-keyword">{h.k}:</dt>
+            <dd class="text-text">{h.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <a
+      href={site.cv[lang]}
+      download
+      class="btn btn-primary justify-center font-mono text-sm"
+      data-reveal
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      {t.cv.download}
+    </a>
+  </div>
+</Section>

@@ -1,0 +1,74 @@
+---
+/**
+ * Section title written as a code comment / signature, e.g.
+ *   // projects        (variant "comment")
+ *   class AboutMe {    (variant "class")
+ *   > whoami           (variant "prompt")
+ */
+interface Props {
+  id: string;
+  text: string;
+  variant?: 'comment' | 'class' | 'prompt' | 'fn';
+  file?: string;
+}
+const { id, text, variant = 'comment', file } = Astro.props;
+---
+
+<header class="mb-10 md:mb-14" data-reveal>
+  {
+    file && (
+      <p class="mb-3 font-mono text-xs tracking-wider text-text-muted uppercase" aria-hidden="true">
+        {file}
+      </p>
+    )
+  }
+  <h2
+    id={id}
+    class="font-mono text-[clamp(1.75rem,4vw,3rem)] leading-tight font-bold tracking-tight"
+  >
+    {
+      variant === 'comment' && (
+        <>
+          <span class="tok-comment-deco" aria-hidden="true">
+            //{' '}
+          </span>
+          <span>{text}</span>
+        </>
+      )
+    }
+    {
+      variant === 'class' && (
+        <>
+          <span class="tok-keyword" aria-hidden="true">
+            class{' '}
+          </span>
+          <span class="tok-type">{text}</span>
+          <span class="text-text-muted" aria-hidden="true">
+            {' {'}
+          </span>
+        </>
+      )
+    }
+    {
+      variant === 'prompt' && (
+        <>
+          <span class="text-accent-text" aria-hidden="true">
+            &gt;{' '}
+          </span>
+          <span>{text}</span>
+        </>
+      )
+    }
+    {
+      variant === 'fn' && (
+        <>
+          <span class="tok-fn">{text}</span>
+          <span class="text-text-muted" aria-hidden="true">
+            ()
+          </span>
+        </>
+      )
+    }
+  </h2>
+  <slot />
+</header>

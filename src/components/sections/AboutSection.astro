@@ -1,0 +1,78 @@
+---
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  startLine: number;
+}
+const { lang, startLine } = Astro.props;
+const t = useTranslations(lang);
+
+type Tok = [cls: string, text: string];
+const kw = (s: string): Tok => ['tok-keyword', s];
+const str = (s: string): Tok => ['tok-string', `"${s}"`];
+const ty = (s: string): Tok => ['tok-type', s];
+const p = (s: string): Tok => ['text-text-muted', s];
+const id = (s: string): Tok => ['text-text', s];
+const cm = (s: string): Tok => ['tok-comment', s];
+const ind = (n: number): Tok => ['', '  '.repeat(n)];
+const strList = (items: string[]): Tok[] =>
+  items.flatMap((s, i) => (i ? [p(', '), str(s)] : [str(s)]));
+
+const L = {
+  pl: {
+    comment: '// about.md — skompilowane do TypeScriptu, bo czemu nie',
+    field: 'Informatyka',
+    spec: 'Grafika komputerowa',
+    focus: ['mixed reality', 'programowanie rozgrywki', 'grafika komputerowa'],
+    thesis: 'Tworzenie gry na Unreal Engine 5',
+    bio: '// TODO: 2–3 zdania o sobie (co Cię kręci w XR, czego szukasz)',
+  },
+  en: {
+    comment: '// about.md — compiled to TypeScript, because why not',
+    field: 'Computer Science',
+    spec: 'Computer Graphics',
+    focus: ['mixed reality', 'gameplay programming', 'computer graphics'],
+    thesis: 'Creating a game in Unreal Engine 5',
+    bio: '// TODO: 2–3 sentences about you (what excites you in XR, what you are looking for)',
+  },
+}[lang];
+
+const lines: Tok[][] = [
+  [cm(L.comment)],
+  [kw('interface '), ty('Developer'), p(' { '), id('stack'), p(': '), ty('string'), p('[]; '), id('focus'), p(': '), ty('string'), p('[]; '), p('... }')],
+  [],
+  [kw('export const '), id('jakub'), p(': '), ty('Developer'), p(' = {')],
+  [ind(1), id('name'), p(': '), str('Jakub Parczyński'), p(',')],
+  [ind(1), id('role'), p(': '), str('Unreal Engine 5 & XR Developer'), p(',')],
+  [ind(1), id('education'), p(': {')],
+  [ind(2), id('school'), p(': '), str('Akademia Bialska'), p(',')],
+  [ind(2), id('field'), p(': '), str(L.field), p(',')],
+  [ind(2), id('specialization'), p(': '), str(L.spec), p(',')],
+  [ind(2), id('thesis'), p(': '), str(L.thesis), p(',')],
+  [ind(1), p('},')],
+  [ind(1), id('stack'), p(': ['), ...strList(['Unreal Engine 5.6', 'C++', 'Meta Quest 3', 'Mixed Reality', 'Hand Tracking']), p('],')],
+  [ind(1), id('focus'), p(': ['), ...strList(L.focus), p('],')],
+  [ind(1), id('currently'), p(': '), str('Placy — MR furniture visualization'), p(',')],
+  [ind(1), cm(L.bio)],
+  [p('};')],
+];
+---
+
+<Section id="about" startLine={startLine} labelledBy="about-title">
+  <SectionHeading id="about-title" text="AboutMe" variant="class" file={t.sections.about}>
+    <span class="sr-only">— {t.about.heading}</span>
+  </SectionHeading>
+
+  <div
+    class="code-panel glow-accent overflow-x-auto rounded-xl border border-border bg-bg-panel/80 p-5 md:p-7"
+  >
+    <pre
+      class="font-mono text-[13px] leading-7 md:text-sm"><code>{lines.map((line) => (
+        <span class="block min-h-7" data-reveal-line>{line.length ? line.map(([cls, text]) => <span class={cls}>{text}</span>) : ' '}</span>
+      ))}</code></pre>
+  </div>
+  <p class="mt-6 font-mono text-2xl text-text-muted md:text-3xl" aria-hidden="true">{'}'}</p>
+</Section>

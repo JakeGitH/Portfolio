@@ -1,0 +1,21 @@
+---
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { statusColorVar, type ProjectStatus } from '@/lib/projects';
+
+interface Props {
+  status: ProjectStatus;
+  lang: Lang;
+  note?: string;
+}
+const { status, lang, note } = Astro.props;
+const t = useTranslations(lang);
+const color = statusColorVar[status];
+---
+
+<span
+  class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap"
+  style={`color:${color};border-color:color-mix(in srgb, ${color} 40%, transparent);background:color-mix(in srgb, ${color} 10%, transparent)`}
+>
+  <span class="size-1.5 rounded-full" style={`background:${color}`} aria-hidden="true"></span>
+  {t.status[status]}{note && <span class="opacity-80">· {note}</span>}
+</span>

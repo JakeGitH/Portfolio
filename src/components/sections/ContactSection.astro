@@ -1,0 +1,99 @@
+---
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/config/site';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  startLine: number;
+}
+const { lang, startLine } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { label: 'GitHub', href: site.links.github },
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'YouTube', href: site.links.youtube },
+];
+---
+
+<Section id="contact" startLine={startLine} labelledBy="contact-title">
+  <SectionHeading id="contact-title" text={t.contact.heading} variant="prompt" file={t.sections.contact}>
+    <p class="mt-4 max-w-2xl text-lg text-text-dim">{t.contact.intro}</p>
+  </SectionHeading>
+
+  <div class="max-w-3xl space-y-3 font-mono text-sm md:text-base" data-reveal>
+    <div class="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-bg-panel p-4">
+      <span class="tok-keyword">email</span><span class="text-text-muted" aria-hidden="true">=</span>
+      {
+        site.email ? (
+          <>
+            <a href={`mailto:${site.email}`} class="tok-string hover:underline" data-email>
+              "{site.email}"
+            </a>
+            <button
+              type="button"
+              class="copy-btn ml-auto"
+              data-copy={site.email}
+              data-copied-label={t.contact.copied}
+            >
+              {t.contact.copy}
+            </button>
+          </>
+        ) : (
+          <span class="tok-comment">// TODO: e-mail</span>
+        )
+      }
+    </div>
+
+    <ul class="grid gap-3 sm:grid-cols-3" role="list">
+      {
+        links.map((l) => (
+          <li>
+            {l.href ? (
+              <a
+                href={l.href}
+                rel="me noopener"
+                target="_blank"
+                class="flex items-center justify-between rounded-xl border border-border bg-bg-panel p-4 text-text transition-colors hover:border-accent"
+              >
+                {l.label}
+                <span class="text-accent-text" aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span class="flex items-center justify-between rounded-xl border border-dashed border-border p-4 text-text-dim">
+                {l.label}
+                <span class="tok-comment text-xs">TODO</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <p class="mt-20 font-mono text-lg text-text-dim" data-reveal>
+    <span class="text-accent-text" aria-hidden="true">&gt; </span>exit <span class="tok-number">0</span>
+    <span class="caret" aria-hidden="true">▍</span>
+  </p>
+  <p class="mt-2 font-mono text-xs text-text-muted">© {new Date().getFullYear()} {site.name}</p>
+</Section>
+
+<style is:global>
+  .copy-btn {
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--bg-elevated);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+  .copy-btn:hover {
+    border-color: var(--accent);
+  }
+  html:not(.js) .copy-btn {
+    display: none;
+  }
+</style>

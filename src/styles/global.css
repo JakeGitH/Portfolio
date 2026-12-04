@@ -1,0 +1,158 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--titlebar-h) + var(--tabs-h) + 1rem);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Thin IDE-like scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4e5157 transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Background: subtle grid + noise                                     */
+/* ------------------------------------------------------------------ */
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glow-accent {
+  position: relative;
+}
+.glow-accent::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(53 116 240 / 0.22), transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Typography helpers                                                  */
+/* ------------------------------------------------------------------ */
+
+.prose-ide {
+  font-family: var(--ff-sans);
+  line-height: 1.7;
+  color: var(--text);
+}
+.prose-ide p + p {
+  margin-top: 1em;
+}
+.prose-ide a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tok-keyword { color: var(--syn-keyword); }
+.tok-string { color: var(--syn-string); }
+.tok-fn { color: var(--syn-function); }
+.tok-type { color: var(--syn-type); }
+.tok-number { color: var(--syn-number); }
+.tok-comment { color: var(--text-dim); font-style: italic; }
+.tok-comment-deco { color: var(--syn-comment); font-style: italic; }
+
+/* Blinking text cursor */
+.caret {
+  display: inline-block;
+  color: var(--accent-text);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animation initial states – only applied when JS + motion are OK.     */
+/* `html.js-anim` is set by an inline script in <head>.                 */
+/* ------------------------------------------------------------------ */
+
+html.js-anim [data-reveal],
+html.js-anim [data-reveal-line] {
+  opacity: 0;
+}
+
+/* Language switch transition */
+html.lang-leaving main {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .caret {
+    animation: none;
+  }
+}
+
+/* Hero terminal: hide until scripts/terminal.ts types it in (motion + JS only). */
+html.js-anim [data-terminal] .term-line,
+html.js-anim [data-terminal] h1,
+html.js-anim [data-terminal] [data-appear] {
+  opacity: 0;
+}

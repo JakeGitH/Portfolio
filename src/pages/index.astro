@@ -1,0 +1,42 @@
+---
+/**
+ * `/` → redirect to /pl/ or /en/ based on the browser language (fallback: EN).
+ * Static hosting has no server-side negotiation, so this is done client-side,
+ * with a meta refresh + plain links as a no-JS fallback.
+ */
+const site = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jakub Parczyński — Unreal Engine 5 & XR Developer</title>
+    <link rel="canonical" href={new URL('/en/', site).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', site).href} />
+    <link rel="alternate" hreflang="pl" href={new URL('/pl/', site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        const langs = navigator.languages || [navigator.language || ''];
+        let target = '/en/';
+        for (let i = 0; i < langs.length; i++) {
+          const l = (langs[i] || '').toLowerCase();
+          if (l.indexOf('pl') === 0) { target = '/pl/'; break; }
+          if (l.indexOf('en') === 0) break;
+        }
+        location.replace(target + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1e1f22; color: #dfe1e5; font: 14px ui-monospace, Consolas, monospace; }
+      a { color: #6e9ef7; }
+    </style>
+  </head>
+  <body>
+    <p>&gt; redirecting… <a href="/en/" hreflang="en">English</a> · <a href="/pl/" hreflang="pl">Polski</a></p>
+  </body>
+</html>
