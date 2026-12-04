@@ -10,8 +10,8 @@ summary:
   pl: "Aplikacja mixed reality, która pokazuje prawdziwe otoczenie oczami osoby z jedną z 11 wad i chorób oczu: obraz z kamer passthrough jest przetwarzany na żywo w shaderach HLSL, a wadę wybiera się z menu na dłoni."
   en: "A mixed reality app that shows your real surroundings through the eyes of a person with one of 11 eye conditions: the passthrough camera feed is processed in real time in HLSL shaders, and the condition is picked from a hand menu."
 role:
-  pl: "Projekt zaliczeniowy z przetwarzania obrazu. Zakres: potok przetwarzania obrazu z kamer na GPU (HLSL, Render Dependency Graph), symulacja m.in. daltonizmu, zaćmy, jaskry, AMD, krótkowzroczności i dalekowzroczności, rozmycie zależne od głębi z Depth API oraz menu na dłoni w C++. TODO: projekt samodzielny czy zespołowy?"
-  en: "Coursework project for an Image Processing class. Scope: a GPU image processing pipeline for the camera feed (HLSL, Render Dependency Graph), simulating colour blindness, cataract, glaucoma, AMD, myopia, hyperopia and more, depth-dependent blur from the Depth API and a C++ hand menu. TODO: solo or team project?"
+  pl: "Projekt samodzielny, zaliczeniowy z przetwarzania obrazu. Zrobiłem całość: potok przetwarzania obrazu z kamer na GPU (HLSL, Render Dependency Graph), symulacja m.in. daltonizmu, zaćmy, jaskry, AMD, krótkowzroczności i dalekowzroczności, rozmycie zależne od głębi z Depth API oraz menu na dłoni w C++."
+  en: "Solo coursework project for an Image Processing class. I built everything: a GPU image processing pipeline for the camera feed (HLSL, Render Dependency Graph), simulating colour blindness, cataract, glaucoma, AMD, myopia, hyperopia and more, depth-dependent blur from the Depth API and a C++ hand menu."
 challenges:
   - challenge:
       pl: "Wady refrakcji (krótkowzroczność, dalekowzroczność, prezbiopia) rozmywają obraz zależnie od odległości, a aplikacja dostaje tylko płaski obraz z kamer."
