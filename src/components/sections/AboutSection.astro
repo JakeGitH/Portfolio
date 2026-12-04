@@ -28,7 +28,13 @@ const L = {
     spec: 'Grafika komputerowa',
     focus: ['mixed reality', 'programowanie rozgrywki', 'grafika komputerowa'],
     thesis: 'Tworzenie gry na Unreal Engine 5',
-    bio: '// TODO: 2–3 zdania o sobie (co Cię kręci w XR, czego szukasz)',
+    hobbies: ['bieganie'],
+    outreach: ['Dzień Nauki w Lublinie', 'dni otwarte uczelni'],
+    bio: [
+      'Jestem pracowity i łatwo nawiązuję kontakt z ludźmi, dlatego często reprezentowałem kierunek informatyka na wydarzeniach takich jak Dzień Nauki w Lublinie czy dni otwarte uczelni.',
+      'Najbardziej napędza mnie uczenie się nowych rzeczy i rozwiązywanie problemów. Wierzę, że XR, a szczególnie mixed reality, ma ogromny potencjał, i chcę tę technologię współtworzyć.',
+      'Poza kodem biegam.',
+    ],
   },
   en: {
     comment: '// about.md — compiled to TypeScript, because why not',
@@ -36,7 +42,13 @@ const L = {
     spec: 'Computer Graphics',
     focus: ['mixed reality', 'gameplay programming', 'computer graphics'],
     thesis: 'Creating a game in Unreal Engine 5',
-    bio: '// TODO: 2–3 sentences about you (what excites you in XR, what you are looking for)',
+    hobbies: ['running'],
+    outreach: ['Science Day in Lublin', 'university open days'],
+    bio: [
+      'I am hard-working and good with people, which is why I often represented my computer science programme at events such as the Science Day in Lublin and university open days.',
+      'What drives me most is learning new things and solving problems. I believe XR, and mixed reality in particular, has huge potential, and I want to help build it.',
+      'Away from the keyboard, I run.',
+    ],
   },
 }[lang];
 
@@ -56,7 +68,8 @@ const lines: Tok[][] = [
   [ind(1), id('stack'), p(': ['), ...strList(['Unreal Engine 5.6', 'C++', 'Meta Quest 3', 'Mixed Reality', 'Hand Tracking']), p('],')],
   [ind(1), id('focus'), p(': ['), ...strList(L.focus), p('],')],
   [ind(1), id('currently'), p(': '), str('Placy — MR furniture visualization'), p(',')],
-  [ind(1), cm(L.bio)],
+  [ind(1), id('outreach'), p(': ['), ...strList(L.outreach), p('],')],
+  [ind(1), id('hobbies'), p(': ['), ...strList(L.hobbies), p('],')],
   [p('};')],
 ];
 ---
@@ -74,5 +87,8 @@ const lines: Tok[][] = [
         <span class="block min-h-7" data-reveal-line>{line.length ? line.map(([cls, text]) => <span class={cls}>{text}</span>) : ' '}</span>
       ))}</code></pre>
   </div>
-  <p class="mt-6 font-mono text-2xl text-text-muted md:text-3xl" aria-hidden="true">{'}'}</p>
+  <div class="prose-ide mt-10 max-w-3xl text-lg" data-reveal>
+    {L.bio.map((para) => <p>{para}</p>)}
+  </div>
+  <p class="mt-8 font-mono text-2xl text-text-muted md:text-3xl" aria-hidden="true">{'}'}</p>
 </Section>

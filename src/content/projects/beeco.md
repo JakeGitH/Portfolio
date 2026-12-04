@@ -9,8 +9,8 @@ summary:
   pl: "Gra mixed reality na Meta Quest 3 o segregacji odpadów: pojawia się przedmiot, trzeba wrzucić go do właściwego pojemnika, a gra liczy punkty."
   en: "A mixed reality game for Meta Quest 3 about waste sorting: an item appears, you throw it into the right bin and the game keeps score."
 role:
-  pl: "Całą aplikację, logikę gry i integrację zrobiłem sam. Projekt zaliczeniowy z grafiki trójwymiarowej."
-  en: "I built the whole application, the game logic and the integration myself. Coursework project for a 3D graphics class."
+  pl: "Zaprogramowałem całą aplikację: logikę gry, punktację i integrację modeli. Był to wspólny projekt zaliczeniowy całego roku z grafiki trójwymiarowej. Ja odpowiadałem za kod, a pozostali studenci przygotowali modele 3D."
+  en: "I programmed the whole application: game logic, scoring and model integration. It was a shared coursework project for the whole year in a 3D graphics class. I was responsible for the code, while the other students made the 3D models."
 challenges:
   - challenge: { pl: "TODO: konkretny problem techniczny", en: "TODO: a concrete technical problem" }
     solution: { pl: "TODO: jak go rozwiązałem", en: "TODO: how I solved it" }

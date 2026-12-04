@@ -1,15 +1,13 @@
 /**
- * Global site data. Everything marked TODO must be filled in before going live.
- * Never put phone number or home address here – it is published on the site.
+ * Global site data. Never put phone number or home address here – it is published on the site.
  */
 export const site = {
   name: 'Jakub Parczyński',
-  // TODO: public e-mail address shown in the contact section
-  email: '',
+  email: 'kubaparczynski@gmail.com',
+  /** Empty links are not rendered. */
   links: {
-    // TODO: profile URLs
     github: 'https://github.com/JakeGitH',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/kuba-parczy%C5%84ski-7016813ab/',
     youtube: '',
   },
   stack: ['UE 5.6', 'C++', 'Meta Quest 3'],

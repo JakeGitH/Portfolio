@@ -15,7 +15,7 @@ const links = [
   { label: 'GitHub', href: site.links.github },
   { label: 'LinkedIn', href: site.links.linkedin },
   { label: 'YouTube', href: site.links.youtube },
-];
+].filter((l) => l.href);
 ---
 
 <Section id="contact" startLine={startLine} labelledBy="contact-title">
@@ -47,26 +47,19 @@ const links = [
       }
     </div>
 
-    <ul class="grid gap-3 sm:grid-cols-3" role="list">
+    <ul class="grid gap-3 sm:grid-cols-2" role="list">
       {
         links.map((l) => (
           <li>
-            {l.href ? (
-              <a
-                href={l.href}
-                rel="me noopener"
-                target="_blank"
-                class="flex items-center justify-between rounded-xl border border-border bg-bg-panel p-4 text-text transition-colors hover:border-accent"
-              >
-                {l.label}
-                <span class="text-accent-text" aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <span class="flex items-center justify-between rounded-xl border border-dashed border-border p-4 text-text-dim">
-                {l.label}
-                <span class="tok-comment text-xs">TODO</span>
-              </span>
-            )}
+            <a
+              href={l.href}
+              rel="me noopener"
+              target="_blank"
+              class="flex items-center justify-between rounded-xl border border-border bg-bg-panel p-4 text-text transition-colors hover:border-accent"
+            >
+              {l.label}
+              <span class="text-accent-text" aria-hidden="true">↗</span>
+            </a>
           </li>
         ))
       }
