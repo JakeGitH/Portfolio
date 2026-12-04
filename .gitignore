@@ -7,3 +7,6 @@ dist/
 
 # Local only – not part of the published project
 .idea/
+
+# Local CV sources (contain phone number – never publish)
+private-cv/
