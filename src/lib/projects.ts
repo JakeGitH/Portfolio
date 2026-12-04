@@ -27,3 +27,12 @@ export const statusColorVar: Record<ProjectStatus, string> = {
   planned: 'var(--status-planned)',
   'open-source': 'var(--status-open-source)',
 };
+
+/**
+ * Remove unfilled `TODO: …` notes from text shown on the live site.
+ * The notes stay in the content files as reminders for the author.
+ */
+export function stripTodo(text: string | undefined | null): string {
+  if (!text) return '';
+  return text.replace(/\s*TODO:.*$/s, '').trim();
+}

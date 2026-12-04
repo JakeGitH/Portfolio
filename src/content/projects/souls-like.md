@@ -5,7 +5,7 @@ title: { pl: "Gra souls-like w UE5", en: "Souls-like game in UE5" }
 status: released
 statusNote: { pl: "prototyp", en: "prototype" }
 platform: [PC]   # TODO: confirm
-stack: [Unreal Engine 5, C++, Gameplay Ability System, AI]   # TODO: confirm (Blueprints? Behavior Trees / StateTree?)
+stack: [Unreal Engine 5, C++, Blueprints, Gameplay Ability System, AI]
 summary:
   pl: "Prototyp gry souls-like stworzony w ramach pracy inżynierskiej „Tworzenie gry na Unreal Engine 5”."
   en: "A souls-like game prototype built for my engineering thesis “Creating a game in Unreal Engine 5”."
@@ -20,7 +20,7 @@ credits:
   en: "Art: my brother. TODO: name / link."
 video: ""          # TODO: YouTube ID
 links: { github: "", apk: "", youtube: "" }
-order: 4
+order: 5
 featured: true
 updated: 2026-12-01   # TODO: real date
 ---
