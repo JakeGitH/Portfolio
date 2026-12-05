@@ -15,12 +15,12 @@ challenges:
   - challenge: { pl: "TODO: konkretny problem techniczny", en: "TODO: a concrete technical problem" }
     solution: { pl: "TODO: jak go rozwiązałem", en: "TODO: how I solved it" }
 credits:
-  pl: "Modele 3D wykonali studenci z mojego roku (14 osób). TODO: lista imion i nazwisk (za zgodą)."
-  en: "3D models were made by 14 fellow students from my year. TODO: list of names (with consent)."
+  pl: "Modele 3D wykonali studenci z mojego roku (14 osób)."
+  en: "3D models were made by 14 fellow students from my year."
 video: ""          # TODO: YouTube ID
 preview: ""        # TODO: /media/beeco-preview.webm
 links: { github: "", apk: "", youtube: "" }   # TODO
 order: 1
 featured: true
-updated: 2026-12-01   # TODO: real date
+updated: 2026-12-02
 ---

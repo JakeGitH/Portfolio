@@ -4,7 +4,7 @@ file: thesis-game.uproject
 title: { pl: "Gra souls-like w UE5", en: "Souls-like game in UE5" }
 status: released
 statusNote: { pl: "prototyp", en: "prototype" }
-platform: [PC]   # TODO: confirm
+platform: [PC]
 stack: [Unreal Engine 5, C++, Blueprints, Gameplay Ability System, AI]
 summary:
   pl: "Prototyp gry souls-like stworzony w ramach pracy inżynierskiej „Tworzenie gry na Unreal Engine 5”."
@@ -16,11 +16,11 @@ challenges:
   - challenge: { pl: "TODO: konkretny problem techniczny", en: "TODO: a concrete technical problem" }
     solution: { pl: "TODO: jak go rozwiązałem", en: "TODO: how I solved it" }
 credits:
-  pl: "Grafika: brat. TODO: imię i nazwisko / link."
-  en: "Art: my brother. TODO: name / link."
+  pl: "Grafika: brat."
+  en: "Art: my brother."
 video: ""          # TODO: YouTube ID
 links: { github: "", apk: "", youtube: "" }
 order: 5
 featured: true
-updated: 2026-12-01   # TODO: real date
+updated: 2026-12-05
 ---

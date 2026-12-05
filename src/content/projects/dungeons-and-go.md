@@ -19,5 +19,5 @@ video: ""          # TODO: YouTube ID
 links: { github: "", apk: "", youtube: "" }
 order: 3
 featured: true
-updated: 2026-12-01   # TODO: real date
+updated: 2026-12-05
 ---

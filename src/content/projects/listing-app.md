@@ -15,5 +15,5 @@ challenges: []
 video: ""
 links: { github: "", apk: "", youtube: "" }
 order: 6
-updated: 2026-12-01   # TODO: real date
+updated: 2026-11-26
 ---

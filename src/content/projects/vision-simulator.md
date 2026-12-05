@@ -34,5 +34,5 @@ links:
   youtube: "https://youtu.be/BAqSFVzxJqw"
 order: 2
 featured: true
-updated: 2026-12-01   # TODO: real date
+updated: 2026-11-06
 ---

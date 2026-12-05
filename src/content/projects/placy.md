@@ -18,5 +18,5 @@ poster: "/media/placy-poster.webp"
 links: { github: "", apk: "", youtube: "https://youtu.be/MUVFO74zUyM" }
 order: 4
 featured: true
-updated: 2026-12-01   # TODO: real date
+updated: 2026-12-01
 ---

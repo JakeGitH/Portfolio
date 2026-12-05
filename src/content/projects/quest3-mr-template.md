@@ -15,5 +15,5 @@ challenges: []
 video: ""
 links: { github: "https://github.com/JakeGitH/TP_MRQuest", apk: "", youtube: "" }
 order: 7
-updated: 2026-12-01   # TODO: real date
+updated: 2026-12-05
 ---
