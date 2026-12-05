@@ -25,11 +25,13 @@ challenges:
     solution:
       pl: "Potok w HLSL na Render Dependency Graph: zmniejszenie rozdzielczości, separowalny blur Gaussa (najpierw poziomo, potem pionowo) i jeden shader kompozycji, który składa wszystkie efekty."
       en: "An HLSL pipeline on the Render Dependency Graph: downsampling, a separable Gaussian blur (horizontal, then vertical) and a single composite shader that combines every effect."
-video: ""          # TODO: YouTube ID
+video: "BAqSFVzxJqw"
+preview: "/media/vision-simulator-preview.mp4"
+poster: "/media/vision-simulator-poster.webp"
 links:
   github: "https://github.com/JakeGitH/EyeDiseasesSimulator"
   apk: "https://github.com/JakeGitH/EyeDiseasesSimulator/releases/latest"
-  youtube: ""
+  youtube: "https://youtu.be/BAqSFVzxJqw"
 order: 2
 featured: true
 updated: 2026-12-01   # TODO: real date

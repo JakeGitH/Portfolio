@@ -12,8 +12,10 @@ role:
   pl: "Programuję całość w C++, łącznie z interfejsem. Katalog mebli i zamówienia klientów są ładowane zdalnie, więc ofertę można zmieniać bez nowej wersji aplikacji."
   en: "I program everything in C++, including the UI. The furniture catalogue and client orders are loaded remotely, so the offer can change without a new app build."
 challenges: []
-video: ""          # TODO: YouTube ID
-links: { github: "", apk: "", youtube: "" }
+video: "MUVFO74zUyM"
+preview: "/media/placy-preview.mp4"
+poster: "/media/placy-poster.webp"
+links: { github: "", apk: "", youtube: "https://youtu.be/MUVFO74zUyM" }
 order: 4
 featured: true
 updated: 2026-12-01   # TODO: real date
